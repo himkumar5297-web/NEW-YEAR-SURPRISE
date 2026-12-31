@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little New Year Surprise ✨</title>
+<style>
+:root{--gold:#f6c96b;--pink:#ff8fb5;--bg:#080713;--card:#151126;--muted:#b9b1ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#33204c 0,#100d20 38%,#070711 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(560px,100%);margin:auto;padding:26px 18px 48px}.top{text-align:center;color:var(--gold);letter-spacing:3px;font-size:11px}
+h1{text-align:center;font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,8vw,46px);margin:12px 0 8px}.sub{text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.panel{margin:20px 0;padding:22px 18px;border:1px solid #8e6b3d;border-radius:20px;background:linear-gradient(145deg,#1b1530dd,#0e0b1bdd);box-shadow:0 0 28px #d19b3b18}
+button{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(90deg,#f4c35c,#ffe2a0);color:#21152b;font-weight:750;cursor:pointer}
+button.secondary{background:#2a213d;color:#fff;border:1px solid #59466f}button:disabled{opacity:.5}
+.center{text-align:center}.hidden{display:none}.step{color:var(--gold);font-size:11px;letter-spacing:2px}.panel h2{font-family:Georgia,serif;font-weight:500;font-size:25px;margin:8px 0}.panel p{color:#d7d0e1;line-height:1.65;font-size:14px}
+input,textarea{width:100%;background:#0c0a17;color:white;border:1px solid #514264;border-radius:12px;padding:12px;font:inherit;margin:8px 0}textarea{min-height:115px;resize:vertical}
+.heartbox{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:16px;background:#090816}
+#heart{font-size:95px;color:#ff8db8;text-shadow:0 0 10px #ff70a7,0 0 32px #ff4d91;animation:pulse 1.2s infinite;user-select:none}
+@keyframes pulse{50%{transform:scale(1.13);filter:brightness(1.5)}}
+.stress{display:flex;flex-wrap:wrap;gap:8px}.stress span{padding:9px 12px;background:#29203d;border:1px solid #56416c;border-radius:99px;cursor:pointer;font-size:13px}.stress span.gone{opacity:0;transform:scale(.3);transition:.25s}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.photo-grid img{width:100%;height:145px;object-fit:cover;border-radius:12px;background:#282039}.note{font-family:Georgia,serif;font-size:18px!important;color:#f8dfc4!important;white-space:pre-wrap}
+.footer{text-align:center;color:#8e849e;font-size:11px;margin-top:24px}
+</style>
+</head>
+<body><main>
+<div class="top">✦ A LITTLE SOMETHING FOR YOU ✦</div>
+<h1>Before the year begins…</h1>
+<div class="sub">I made a tiny surprise. Take your time and open each little moment. ♡</div>
+<section class="panel center" id="intro">
+<div class="step">A SECRET NEW YEAR LINK</div><h2>Hey, <span id="crushLabel">someone special</span> ✨</h2>
+<p>There's a little wish waiting for you.</p><button onclick="show('s1')">Open your surprise ♡</button>
+</section>
+<section class="panel hidden" id="s1"><div class="step">01 · GLOWING HEART TRACE</div><h2>Send a little sparkle</h2><p>Tap the heart to make it glow.</p><div class="heartbox" onclick="heartTap()"><div id="heart">♡</div></div><p class="center" id="heartText">A small wish, just for you.</p><div class="center"><button onclick="show('s2')">Next →</button></div></section>
+<section class="panel hidden" id="s2"><div class="step">02 · LEAVE THE OLD YEAR BEHIND</div><h2>2026 had its moments…</h2><p>Tap each little cloud and let it go. Here's to a lighter, brighter year.</p><div class="stress" id="stress"><span>Overthinking</span><span>Bad days</span><span>Stress</span><span>Self-doubt</span><span>Missed chances</span><span>Worries</span></div><p class="center" id="stressText">Tap them all ✨</p><div class="center"><button onclick="show('s3')">Next →</button></div></section>
+<section class="panel hidden" id="s3"><div class="step">03 · A LITTLE VOICE NOTE</div><h2>A wish, in my own voice</h2><p>Record a short greeting for yourself here. The recording stays on this device; it isn't uploaded or sent automatically.</p><div class="center"><button id="record">● Start recording</button> <button class="secondary" id="stop" disabled>Stop</button></div><audio id="playback" controls class="hidden" style="width:100%;margin-top:14px"></audio><div class="center"><button class="secondary" id="download" disabled>Download voice note</button></div><div class="center" style="margin-top:15px"><button onclick="show('s4')">Next →</button></div></section>
+<section class="panel hidden" id="s4"><div class="step">04 · PHOTOS & A LETTER</div><h2>A little note for you 💌</h2><p class="note" id="letter">I hope this new year brings you calm mornings, happy surprises, genuine smiles and countless reasons to feel proud of yourself.
+
+May 2027 be kind to you. Keep shining, and never forget that you deserve good things.
+
+Happy New Year! ✨</p><p>Add photos before sharing the website by placing image files in the same folder and changing the filenames in index.html.</p><div class="photo-grid"><img src="photo1.jpg" alt="Add your first photo"><img src="photo2.jpg" alt="Add your second photo"></div><div class="center" style="margin-top:18px"><button onclick="show('s5')">One last thing →</button></div></section>
+<section class="panel hidden center" id="s5"><div class="step">05 · YOUR NEW YEAR WISH</div><h2>Happy New Year 2027 ✨</h2><p>May your year be full of little wins, lovely people and beautiful memories.</p><div style="font-size:54px;color:#ff91b9;text-shadow:0 0 25px #ff6aa8">♡</div><p>You can reply to me on WhatsApp if you'd like. No pressure at all. 💫</p><button onclick="location.href='https://wa.me/?text='+encodeURIComponent('Happy New Year! ✨ Thank you for opening my little surprise.')">Send a reply on WhatsApp</button></section>
+<div class="footer">Made with care · A small New Year surprise</div>
+</main>
+<script>
+const sections=['intro','s1','s2','s3','s4','s5'];
+function show(id){sections.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
+let taps=0;function heartTap(){taps++;document.getElementById('heart').textContent=taps%2?'♥':'♡';document.getElementById('heartText').textContent=taps>3?'You made it glow. Keep that sparkle. ✨':'A little more sparkle…';}
+document.querySelectorAll('#stress span').forEach(el=>el.addEventListener('click',()=>{el.classList.add('gone');setTimeout(()=>el.remove(),260);if(!document.querySelector('#stress span'))document.getElementById('stressText').textContent='A fresh page. A fresh start. ✨';}));
+let recorder, chunks=[], blob;
+const rec=document.getElementById('record'), stop=document.getElementById('stop'), audio=document.getElementById('playback'), dl=document.getElementById('download');
+rec.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>{blob=new Blob(chunks,{type:'audio/webm'});audio.src=URL.createObjectURL(blob);audio.classList.remove('hidden');dl.disabled=false;stream.getTracks().forEach(t=>t.stop());};recorder.start();rec.disabled=true;stop.disabled=false;}catch(e){alert('Microphone permission is needed. Please allow it and try again.');}};
+stop.onclick=()=>{if(recorder&&recorder.state!=='inactive'){recorder.stop();rec.disabled=false;stop.disabled=true;}};
+dl.onclick=()=>{if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='new-year-voice-note.webm';a.click();}};
+</script></body></html>
