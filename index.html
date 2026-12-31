@@ -50,4 +50,33 @@ const rec=document.getElementById('record'), stop=document.getElementById('stop'
 rec.onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>{blob=new Blob(chunks,{type:'audio/webm'});audio.src=URL.createObjectURL(blob);audio.classList.remove('hidden');dl.disabled=false;stream.getTracks().forEach(t=>t.stop());};recorder.start();rec.disabled=true;stop.disabled=false;}catch(e){alert('Microphone permission is needed. Please allow it and try again.');}};
 stop.onclick=()=>{if(recorder&&recorder.state!=='inactive'){recorder.stop();rec.disabled=false;stop.disabled=true;}};
 dl.onclick=()=>{if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='new-year-voice-note.webm';a.click();}};
+    document.getElementById('heart').addEventListener('click', (e) => {
+  const rect = e.target.getBoundingClientRect();
+
+  for (let i = 0; i < 20; i++) {
+    const spark = document.createElement('span');
+    spark.textContent = ['🎆', '✨', '💖', '🎇'][i % 4];
+
+    spark.style.cssText = `
+      position: fixed;
+      left: ${rect.left + rect.width / 2}px;
+      top: ${rect.top + rect.height / 2}px;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 9999;
+    `;
+
+    document.body.appendChild(spark);
+
+    spark.animate([
+      { transform: 'translate(0,0) scale(0.5)', opacity: 1 },
+      {
+        transform: translate(${Math.random()*240-120}px,${Math.random()*240-120}px) scale(1.5),
+        opacity: 0
+      }
+    ], { duration: 1200 });
+
+    setTimeout(() => spark.remove(), 1200);
+  }
+});
 </script></body></html>
